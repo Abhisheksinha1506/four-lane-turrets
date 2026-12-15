@@ -8,9 +8,7 @@
   const KEYS = { Digit1: 'laser', Digit2: 'cannon', Digit3: 'frost' };
   function toGame(e) {
     const r = cv.getBoundingClientRect();
-    const scale = Math.min(r.width / W, r.height / H);
-    const ox = (r.width - W * scale) / 2, oy = (r.height - H * scale) / 2;
-    return [(e.clientX - r.left - ox) / scale, (e.clientY - r.top - oy) / scale];
+    return [(e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height)];
   }
   window.addEventListener('keydown', (e) => {
     if (KEYS[e.code]) inp.selectType = KEYS[e.code];
@@ -31,14 +29,20 @@
     }
     inp.placeX = x; inp.placeY = y;
   });
+  function title() {
+    RENDER.title();
+  }
+  function overlay(t, sub, color) {
+    RENDER.overlay(t, sub, color);
+  }
   let last = performance.now();
   function frame(now) {
     const dt = (now - last) / 1000; last = now;
-    if (s.phase === 'title') RENDER.drawTitle();
+    if (s.phase === 'title') title();
     else {
       SIM.step(s, inp, dt); RENDER.draw(s, dt);
-      if (s.phase === 'win') RENDER.drawOverlay('INVASION REPELLED', `SCORE ${s.score}`, '#66bb6a');
-      if (s.phase === 'lose') RENDER.drawOverlay('BASE DESTROYED', `WAVE ${s.s ? s.s.wave : 0}`, '#ef5350');
+      if (s.phase === 'win') overlay('INVASION REPELLED', `SCORE ${s.score}`, '#66bb6a');
+      if (s.phase === 'lose') overlay('BASE DESTROYED', `WAVE ${s.s ? s.s.wave : 0}`, '#ef5350');
     }
     requestAnimationFrame(frame);
   }
