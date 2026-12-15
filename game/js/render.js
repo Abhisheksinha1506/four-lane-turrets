@@ -286,7 +286,7 @@ const RENDER = (() => {
     }
   }
 
-  function drawTitle(ctx) {
+  function drawTitle() {
     fit();
     space(1 / 60);
     FX.text(ctx, 'FOUR LANE', W / 2, H * 0.3, 44, '#40c4ff', { bold: true, stroke: true, strokeColor: 'rgba(0,0,0,0.8)', shadow: true });
@@ -300,7 +300,7 @@ const RENDER = (() => {
     FX.vignette(ctx, W, H, 0.5);
   }
 
-  function drawOverlay(ctx, title, sub, color) {
+  function drawOverlay(title, sub, color) {
     fit();
     space(1 / 60);
     FX.panel(ctx, W / 2 - 190, H / 2 - 80, 380, 160, { radius: 18, fill: 'rgba(5,8,20,0.92)', border: color });
